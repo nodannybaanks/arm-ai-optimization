@@ -17,7 +17,7 @@ and relabelled.
 ## What we measured on real Arm64
 
 <!-- ARM64_HOST:START -->
-GitHub-hosted `ubuntu-24.04-arm` runner: **Neoverse-N2**, 4 cores, `Linux-6.17.0-1022-azure-aarch64-with-glibc2.39`. Recorded by the runner itself in [`evidence/arm64_ci/host.json`](evidence/arm64_ci/host.json).
+GitHub-hosted `ubuntu-24.04-arm` runner: **Neoverse-N2**, 4 cores, `Linux-7.0.0-1020-azure-aarch64-with-glibc2.39`. Recorded by the runner itself in [`evidence/arm64_ci/host.json`](evidence/arm64_ci/host.json).
 <!-- ARM64_HOST:END -->
 
 Model: `qwen2.5-0.5b-instruct`. 8 requests, 3 repeats, 4 workers in dataflow
@@ -27,9 +27,9 @@ not, so this evidence cannot be produced off-target.
 <!-- ARM64_TABLE:START -->
 | Runtime configuration | Sequential | Dataflow | Wall-time | tokens/s |
 |---|---|---|---|---|
-| Ollama, default per-request threading (OLLAMA_NUM_PARALLEL=4) | 10.60s | 11.03s | **0.961x** | 48.3 -> 46.4 |
-| Ollama, capped per-request threading (num_thread=1) | 22.78s | 20.75s | **1.098x** | 22.5 -> 24.7 |
-| **llama-server, --parallel 4 -t 1** | 23.15s | 16.96s | **1.365x** | 22.1 -> 30.2 |
+| Ollama, default per-request threading (OLLAMA_NUM_PARALLEL=4) | 6.90s | 6.62s | **1.041x** | 74.2 -> 77.3 |
+| Ollama, capped per-request threading (num_thread=1) | 21.15s | 20.46s | **1.033x** | 24.2 -> 25.0 |
+| **llama-server, --parallel 4 -t 1** | 22.56s | 16.83s | **1.341x** | 22.7 -> 30.4 |
 <!-- ARM64_TABLE:END -->
 
 Evidence: [`evidence/arm64_ci/`](evidence/arm64_ci/) · Rendered:
@@ -58,8 +58,8 @@ with the best speedup.
 <!-- SCHEDULER_TABLE:START -->
 | | mean latency | tokens/s | wall-time speedup |
 |---|---|---|---|
-| **Ollama** (deployed) | **4,827 ms** | **46.4** | 0.961x |
-| llama-server | 8,481 ms | 30.2 | 1.365x |
+| **Ollama** (deployed) | **2,692 ms** | **77.3** | 1.041x |
+| llama-server | 8,399 ms | 30.4 | 1.341x |
 <!-- SCHEDULER_TABLE:END -->
 
 llama-server wins wall-clock throughput on a batch of 8 and loses everything a

@@ -1,35 +1,35 @@
 {
   "schema": "armopt.evidence/1",
-  "created_at": "2026-08-14T18:58:23.600935+00:00",
+  "created_at": "2026-12-14T19:13:59.737669+00:00",
   "workload_id": "demo-arm64-ci-parallel4-default-threads",
-  "platform": "Linux-6.17.0-1022-azure-aarch64-with-glibc2.39",
-  "python": "3.12.13",
+  "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "python": "3.12.16",
   "results": {
     "baseline": {
       "adapter": "http:ollama:qwen2.5:0.5b",
       "mode": "sequential",
       "requests": 8,
       "workers": 1,
-      "wall_ms": 10599.846,
-      "mean_latency_ms": 1324.977,
-      "p95_latency_ms": 1604.435,
+      "wall_ms": 6898.426,
+      "mean_latency_ms": 862.3,
+      "p95_latency_ms": 958.264,
       "output_tokens": 512,
-      "tokens_per_second": 48.303
+      "tokens_per_second": 74.22
     },
     "dataflow": {
       "adapter": "http:ollama:qwen2.5:0.5b",
       "mode": "dataflow",
       "requests": 8,
       "workers": 4,
-      "wall_ms": 11025.6,
-      "mean_latency_ms": 4827.266,
-      "p95_latency_ms": 6956.203,
+      "wall_ms": 6623.882,
+      "mean_latency_ms": 2692.008,
+      "p95_latency_ms": 3321.786,
       "output_tokens": 512,
-      "tokens_per_second": 46.437
+      "tokens_per_second": 77.296
     },
-    "speedup_wall": 0.961,
+    "speedup_wall": 1.041,
     "repeats": 3
   },
   "adapter": "http:ollama:qwen2.5:0.5b",
-  "evidence_sha256": "380df1f9a3d1aa17f218cbf907a962a3f4a5305de08626efdc454f6d0353df17"
+  "evidence_sha256": "35b67081e3d5cb3e6bb4409c79b83e3218177c27456991b6116efce0be9e08dd"
 }
